@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Receipts</title>
+<meta name="description" content="Red Receipts plays live covers for company events and weddings in New York, Boston, DC, and in between. Pick some songs and ask about a date.">
+<!-- Hides the site from Google. Remove the next line when you want it found. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--ground:#f4f0ee;--blush:#eae2df;--mono:"DM Mono",ui-monospace,monospace;--red:#cb2c33;--ink:#271b1c;--soft:#675858;--line:#cdc0bc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.5 "Hedvig Letters Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.03em}
+h1{font-size:27cqi;margin-left:-.02em;color:var(--red);line-height:.92}h2{font-size:clamp(38px,4.4vw,62px);line-height:1.05}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.in{max-width:1500px;margin:auto;padding-inline:max(4vw,18px)}
+.songs,dl,form,.sent{font-family:var(--mono);letter-spacing:-.02em}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;background:var(--red);color:#fff;font:500 17px var(--mono);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#a81b25}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.tbc{text-decoration:underline dotted 2px;text-underline-offset:4px;text-decoration-color:var(--red)}
+
+/* Receipt paper: white, torn at both ends. .feed hangs from the top of the page, so only its bottom is torn. */
+.shade{filter:drop-shadow(0 10px 22px rgb(50 25 25/.16))}
+.paper{background:#fff;-webkit-mask:linear-gradient(#000 0 0) 50%/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 50% 0/16px 9px repeat-x;mask:linear-gradient(#000 0 0) 50%/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 50% 0/16px 9px repeat-x}
+.feed .paper{-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x}
+.hero{position:relative}.hero>img{width:100%;height:clamp(600px,100vh,980px);object-fit:cover;object-position:0 60%}
+.feed{position:absolute;z-index:1;top:0;right:max(6vw,18px);width:clamp(340px,31vw,470px)}
+.feed .paper{padding:clamp(26px,5vh,52px) clamp(24px,2.2vw,36px) 40px}.feed .paper>div{container-type:inline-size}
+.feed p,nav{font:17px/1.5 var(--mono);letter-spacing:-.02em}.feed p+p{margin-top:10px}.feed h1+p{margin-top:22px}.feed p{text-wrap:balance}
+nav{border-block:2px dashed var(--line);margin:22px 0 24px;padding:8px 0}
+nav a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}nav a:hover{color:var(--red)}
+nav i,.songs i{flex:1;min-width:16px;border-bottom:2px dotted var(--line);transform:translateY(5px)}.feed .btn{width:100%}
+
+.who{padding-top:clamp(56px,8vw,120px)}.who p{font:clamp(27px,3.3vw,48px)/1.25 "Hedvig Letters Serif",Georgia,serif;letter-spacing:-.02em;max-width:25em;text-wrap:balance}.who .tbc{text-underline-offset:.2em}
+.pick{padding-block:clamp(56px,8vw,120px)}.pick .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,100px);align-items:start}
+.lead{display:grid;gap:12px;grid-template-rows:auto auto 1fr;align-self:stretch}.lead p{color:var(--soft)}.lead img{contain:size;margin-top:24px;width:100%;height:calc(100% - 24px);min-height:0;object-fit:cover;object-position:40% 50%}
+.receipt{width:100%;max-width:520px;justify-self:end}
+.songs{padding:34px clamp(16px,2vw,30px) 30px;font-size:17px}
+.songs button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;letter-spacing:inherit;text-align:left;padding:0 6px;cursor:pointer;}
+.songs button::after{content:"";flex:none;order:3;width:20px;height:20px;border:1.5px solid var(--red);background:50%/13px no-repeat}
+.songs button:hover{background:var(--ground)}.songs button:focus-visible{outline-offset:-3px}
+.songs button[aria-pressed=true]{color:var(--red);font-weight:500}.songs button[aria-pressed=true]::after{background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5L5 9.5L10 3'/%3E%3C/svg%3E")}
+.total{display:flex;justify-content:space-between;border-top:2px dashed var(--line);margin:14px 6px 0;padding-top:16px;font-weight:500}
+
+.photos{padding-bottom:clamp(56px,8vw,112px)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:max(4vw,18px);scroll-padding-inline:max(4vw,18px);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip button{position:relative;flex:none;height:clamp(250px,34vw,480px);aspect-ratio:3/2;border:0;padding:0;overflow:hidden;scroll-snap-align:start;cursor:zoom-in;background:#5c5150}
+.strip button:focus-visible{outline-offset:-5px;outline-color:#fff}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.strip img+img{opacity:0;transition:opacity .7s}
+@media(hover:hover){.strip button:hover img+img{opacity:1}}
+.move{display:flex;gap:10px;margin-top:20px}.move button{width:48px;height:48px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}.move button:hover{background:var(--blush)}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#1d1516;color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;justify-content:center;gap:10px;padding:14px}.bar button{min-height:46px;padding:0 20px;background:none;border:1px solid #ffffff80;color:#fff;font:16px "Hedvig Letters Sans",sans-serif;cursor:pointer}
+
+.plan{padding-bottom:clamp(64px,8vw,120px)}
+.plan .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px}
+dl{margin:0;font-size:17px}dl div{display:grid;grid-template-columns:8em minmax(0,1fr);padding:15px 0;border-top:2px dotted var(--line)}dl div:first-child{border:0;padding-top:10px}dt{color:var(--soft)}dd{margin:0}
+
+.book{padding-bottom:clamp(64px,8vw,120px)}.slip{padding:clamp(40px,4vw,60px) clamp(20px,3.6vw,54px) clamp(42px,4vw,60px)}
+.book .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 48px}.book h2{margin-bottom:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}.wide{grid-column:1/-1}
+label{color:var(--soft);display:block;margin-bottom:4px;font-size:16px}
+input,select,textarea{width:100%;min-height:48px;border:0;border-bottom:2px dotted #a08c8a;background:none;color:var(--ink);font:18px var(--mono);letter-spacing:-.02em;padding:8px 0}
+select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23271b1c' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center}option{color:#271b1c;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 1px var(--red)}textarea{min-height:84px;resize:vertical;display:block}
+[aria-invalid=true]{border-color:var(--red)}.err{color:#a81b25;font-size:15px;margin-top:6px}.err:empty{display:none}
+.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.alt:hover{background:#0000000d}
+.mail{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 17px var(--mono);letter-spacing:-.02em;color:var(--red);text-underline-offset:5px}
+.past{font:17px/1.5 var(--mono);letter-spacing:-.02em;margin-top:24px;border-block:2px dashed var(--line);padding:18px 0;max-width:420px}.past h3{font:inherit;color:var(--soft);margin:0}.past ul{list-style:none;margin:0;padding:0}.past li{margin-top:12px}.past small{display:block;text-wrap:balance;font-size:16px;color:var(--soft)}
+#pickbox{border-block:2px dashed var(--line);padding:18px 0}#pickbox b{font-weight:400;font-size:16px;color:var(--soft)}#picks{white-space:pre-line;color:var(--red);font-weight:500;line-height:1.7;margin-top:4px}#send{width:100%}
+.sent{display:grid;gap:18px;align-content:start}.sent:focus{outline:0}.sent h3{font:400 30px/1.1 "Hedvig Letters Serif",Georgia,serif;margin:0}[hidden]{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:17px/1.7 var(--mono);border-block:2px dashed var(--line);padding:16px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+@media(max-width:820px){.plan .in,.book .in,.pick .in{grid-template-columns:minmax(0,1fr)}.receipt{justify-self:center}.lead img{contain:none;height:auto}
+.feed{position:relative;right:auto;width:auto;margin:0 max(4vw,18px)}h1{font-size:min(27cqi,120px)}.hero>img{margin-top:-64px;object-position:12% 60%;height:clamp(420px,62vh,620px)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:6.4em minmax(0,1fr)}.songs{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="feed shade"><div class="paper"><div><h1>Red Receipts</h1><p>Live covers for company events and weddings.</p><p>New York, Boston, DC, and in between.</p>
+<nav aria-label="Main"><a href="#songs">Songs<i></i><span aria-hidden="true">↓</span></a><a href="#photos">Photos<i></i><span aria-hidden="true">↓</span></a><a href="#planning">Planning<i></i><span aria-hidden="true">↓</span></a></nav>
+<a class="btn" href="#book">Book us</a></div></div></div>
+<img src="soft/party-crowd.jpg" width="2000" height="1334" fetchpriority="high" alt="Red Receipts playing to a full room, saxophonist in front">
+</header>
+
+<main>
+<section class="who in" id="about" aria-label="About the band"><p>We’re a six-piece band formed at Dartmouth and based in New York. Our sets are loose and colorful, made for dancing and singing along.</p></section>
+
+<section class="pick" id="songs"><div class="in"><div class="lead"><h2>Songs</h2><p>Tick the ones you’d like to hear!</p><img src="soft/sax-and-singer.jpg" width="1086" height="724" loading="lazy" alt="Saxophonist and singer on a small club stage"></div><div class="receipt shade"><div class="songs paper"><div id="list"></div><p class="total" role="status"><span>Picked</span><span id="count">0</span></p></div></div></div></section>
+
+<section class="photos" id="photos" aria-label="Photos"><div class="strip" id="strip"></div><div class="in move"><button type="button" id="left" aria-label="Earlier photos"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L6 10L12 16"/></svg></button><button type="button" id="right" aria-label="More photos"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L14 10L8 16"/></svg></button></div></section>
+<dialog id="box" aria-label="Photo viewer"><img id="big" alt=""><div class="bar"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Close</button></div></dialog>
+
+<section class="plan" id="planning"><div class="in"><h2>Planning</h2><dl>
+<div><dt>Price</dt><dd>From $4,000</dd></div>
+<div><dt>Music</dt><dd>Up to two hours, split however you’d like</dd></div>
+<div><dt>Space</dt><dd>About 16 by 12 feet for six players</dd></div>
+<div><dt>Power</dt><dd>Two power strips on separate circuits</dd></div>
+<div><dt>Sound</dt><dd>We’ll use the venue’s or bring our own</dd></div>
+<div><dt>Setup</dt><dd>We arrive two hours before the first song</dd></div>
+<div><dt>Paperwork</dt><dd>Invoice and W-9</dd></div>
+</dl></div></section>
+
+<section class="book" id="book"><div class="in"><div><h2>Book us</h2><p>Use the form or email us. We’ll get back to you soon.</p><a class="mail" href="mailto:redreceiptsband@gmail.com">redreceiptsband@gmail.com</a>
+<div class="past"><h3>Past events</h3><ul><li>L.E.K. Consulting<small>Holiday party, New York</small></li><li>Hailee &amp; Richard Kahan<small>Wedding, Vermont</small></li><li>Dartmouth Green Key<small>Opened for Shaggy and A$AP Ferg</small></li></ul></div></div>
+<div class="shade"><div class="slip paper"><form id="f" novalidate>
+<div><label for="name">Name</label><input id="name" name="Name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+<div><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email" required><p class="err" id="email-e"></p></div>
+<div><label for="event">Event</label><select id="event" name="Event" required><option value="">Choose one</option><option>Company event</option><option>Wedding</option><option>Something else</option></select><p class="err" id="event-e"></p></div>
+<div><label for="date">Date</label><input id="date" name="Date" type="date" required><p class="err" id="date-e"></p></div>
+<div><label for="venue">Venue or city</label><input id="venue" name="Venue" required><p class="err" id="venue-e"></p></div>
+<div><label for="guests">Guests, roughly</label><input id="guests" name="Guests" type="number" inputmode="numeric" min="1" required><p class="err" id="guests-e"></p></div>
+<div class="wide"><label for="notes">Anything else (optional)</label><textarea id="notes" name="Notes"></textarea></div>
+<div class="wide" id="pickbox" hidden><b>Your songs</b><p id="picks"></p><input type="hidden" id="picked" name="Songs" disabled></div>
+<div class="wide"><button class="btn" id="send">Send</button><p class="err" id="form-e" role="alert"></p></div>
+</form>
+<div class="sent" id="sent" tabindex="-1" hidden><h3 id="sent-h"></h3><p id="sent-p"></p><pre id="sum"></pre><div class="row"><a class="btn" id="mailit">Email it to us</a><button class="btn alt" id="copy" type="button">Copy</button><button class="btn alt" id="again" type="button">Start another</button></div></div></div></div>
+</div></section>
+</main>
+
+<script>
+{
+// Web3Forms emails each request to the band. The key is tied to the band's inbox and is meant to be visible in the page.
+// Leave it empty while this is a draft: the form then says nothing was sent.
+const WEB3FORMS_KEY = 'b3022e63-2a8b-475a-94ef-9246c0240dc6';
+const BOOKING_ENDPOINT = WEB3FORMS_KEY && 'https://api.web3forms.com/submit';
+const BOOKING_EMAIL = 'redreceiptsband@gmail.com';
+const $ = id => document.getElementById(id);
+
+// Songs, all from the band's two setlists
+const songs=['Dancing Queen','Smooth Operator','Valerie','Dreams','Tennessee Whiskey','Pink Pony Club','Man I Need','Signed, Sealed, Delivered','Crazy in Love','Time After Time','Voulez-Vous','If I Ain’t Got You','Come On Eileen','Dancing in the Moonlight','Still Into You','You Can’t Hurry Love','Love on the Brain','Unwritten'];
+$('list').innerHTML=songs.map((s,i)=>`<button type="button" id="song-${i}" aria-pressed="false"><span>${s}</span><i></i></button>`).join('');
+const picked=new Set();
+const mark=()=>{const l=[...picked].sort((a,b)=>a-b).map(i=>songs[i]).join('; '),n=picked.size;
+ songs.forEach((_,i)=>$('song-'+i).setAttribute('aria-pressed',picked.has(i)));
+ $('count').textContent=n;
+ $('picks').textContent=l.replaceAll('; ','\n');$('picked').value=l;$('picked').disabled=$('pickbox').hidden=!n};
+songs.forEach((_,i)=>$('song-'+i).addEventListener('click',()=>{picked.has(i)?picked.delete(i):picked.add(i);mark()}));
+
+// Photos: black and white by default, full colour on hover and in the viewer
+const pics=[['band-together','The band with their arms around each other after a show'],['keys','Keyboard player smiling at the keys'],['outdoor-stage','Sax, vocals, guitar and bass on an outdoor stage'],['bass','Bass player in a striped rugby shirt'],['lawn-crowd','A large crowd in front of the stage'],['festival-stage','The full band on a wide stage at night']];
+$('strip').innerHTML=pics.map(([p,a],n)=>`<button type="button" id="pic-${n}" aria-label="Open photo: ${a}"><img src="soft/${p}.jpg" alt="" loading="lazy"><img src="img/${p}.jpg" alt="" loading="lazy"></button>`).join('');
+const slide=d=>$('strip').scrollBy({left:d*$('pic-0').offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('left').addEventListener('click',()=>slide(-1));$('right').addEventListener('click',()=>slide(1));
+let at=0;
+const show=n=>{at=(n+pics.length)%pics.length;$('big').src=`img/${pics[at][0]}.jpg`;$('big').alt=pics[at][1]};
+pics.forEach((_,n)=>$('pic-'+n).addEventListener('click',()=>{show(n);$('box').showModal()}));
+$('prev').addEventListener('click',()=>show(at-1));$('next').addEventListener('click',()=>show(at+1));$('shut').addEventListener('click',()=>$('box').close());
+$('box').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+
+const f=$('f'), local=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+$('date').min=local();
+const ask={name:'Enter your name.',email:'Enter an email address we can reply to.',event:'Choose the kind of event.',date:'Choose the event date.',venue:'Enter the venue, or just the city.',guests:'Enter a rough number.'};
+const check=id=>{const e=$(id);let m='';
+ if(!e.value.trim()||!e.checkValidity())m=ask[id];
+ if(id==='date'&&e.value&&e.value<local())m='Choose a date that hasn’t passed.';
+ e.setAttribute('aria-invalid',!!m);e.setAttribute('aria-describedby',id+'-e');$(id+'-e').textContent=m;return !m};
+f.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target.id)});
+// The same request as a ready-to-send email, for the draft and for when the form service is down.
+const mailto=d=>`mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Booking request: '+d.Event+', '+d.Date)}&body=${encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'))}`;
+f.addEventListener('submit',async ev=>{ev.preventDefault();
+ const bad=Object.keys(ask).filter(id=>!check(id));if(bad.length){$(bad[0]).focus();return}
+ const data=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]).filter(([,v])=>v));
+ $('form-e').textContent='';
+ if(BOOKING_ENDPOINT){$('send').disabled=true;
+  try{const r=await fetch(BOOKING_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Booking request: '+data.Event+', '+data.Date,from_name:'Red Receipts site',replyto:data.Email,...data})});if(!r.ok)throw 0}
+  catch{$('form-e').innerHTML='That didn’t send. Try again, or <a>email it to us</a>.';$('form-e').querySelector('a').href=mailto(data);return}
+  finally{$('send').disabled=false}}
+ $('sent-h').textContent=BOOKING_ENDPOINT?'Sent':'This is a draft, so nothing was sent';
+ $('sent-p').textContent=BOOKING_ENDPOINT?'Thanks. Here is what we received.':'Once the form is connected, this will go to '+BOOKING_EMAIL+':';
+ $('sum').textContent=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
+ $('mailit').hidden=!!BOOKING_ENDPOINT;$('mailit').href=mailto(data);
+ f.hidden=true;$('sent').hidden=false;$('sent').focus()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy it'}});
+$('again').addEventListener('click',()=>{f.reset();picked.clear();mark();$('sent').hidden=true;f.hidden=false;$('copy').textContent='Copy';$('name').focus()});
+
+}
+</script>
+</body>
+</html>
