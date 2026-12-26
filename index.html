@@ -159,7 +159,7 @@ const mark=()=>{const l=[...picked].sort((a,b)=>a-b).map(i=>songs[i]).join('; ')
 songs.forEach((_,i)=>$('song-'+i).addEventListener('click',()=>{picked.has(i)?picked.delete(i):picked.add(i);mark()}));
 
 // Photos: black and white by default, full colour on hover and in the viewer
-const pics=[['band-together','The band with their arms around each other after a show'],['keys','Keyboard player smiling at the keys'],['outdoor-stage','Sax, vocals, guitar and bass on an outdoor stage'],['bass','Bass player in a striped rugby shirt'],['lawn-crowd','A large crowd in front of the stage'],['festival-stage','The full band on a wide stage at night']];
+const pics=[['wedding-field','The six band members dressed for a wedding in a green field'],['band-together','The band with their arms around each other after a show'],['keys','Keyboard player smiling at the keys'],['outdoor-stage','Sax, vocals, guitar and bass on an outdoor stage'],['bass','Bass player in a striped rugby shirt'],['lawn-crowd','A large crowd in front of the stage']];
 $('strip').innerHTML=pics.map(([p,a],n)=>`<button type="button" id="pic-${n}" aria-label="Open photo: ${a}"><img src="soft/${p}.jpg" alt="" loading="lazy"><img src="img/${p}.jpg" alt="" loading="lazy"></button>`).join('');
 const slide=d=>$('strip').scrollBy({left:d*$('pic-0').offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('left').addEventListener('click',()=>slide(-1));$('right').addEventListener('click',()=>slide(1));
