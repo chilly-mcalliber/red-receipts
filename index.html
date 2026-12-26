@@ -72,6 +72,15 @@ label{color:var(--soft);display:block;margin-bottom:4px;font-size:16px}
 input,select,textarea{width:100%;min-height:48px;border:0;border-bottom:2px dotted #a08c8a;background:none;color:var(--ink);font:18px var(--mono);letter-spacing:-.02em;padding:8px 0}
 select{appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23271b1c' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center}option{color:#271b1c;background:#fff}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 1px var(--red)}textarea{min-height:84px;resize:vertical;display:block}
+/* Calendar for mouse and keyboard users. Touch screens keep their built-in date picker. */
+.when{position:relative}.pick-date{width:100%;min-height:48px;border:0;border-bottom:2px dotted #a08c8a;background:none;color:var(--ink);font:18px var(--mono);letter-spacing:-.02em;padding:8px 0;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pick-date:focus-visible,.pick-date[aria-expanded=true]{outline:0;border-color:var(--red);box-shadow:0 1px var(--red)}
+.cal{position:absolute;z-index:3;right:0;top:calc(100% + 8px);width:322px;max-width:100%;min-width:min(322px,calc(100vw - 76px));background:#fff;border:1.5px solid var(--ink);padding:12px;font:15px/1 var(--mono)}
+.cal header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--line);padding-bottom:8px;margin-bottom:8px;font-size:17px;font-weight:500}
+.cal button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;height:40px;display:grid;place-items:center;padding:0}.cal header button{width:40px}
+.cal table{width:100%;table-layout:fixed;border-collapse:collapse}.cal th{font-weight:400;color:var(--soft);height:30px;font-size:14px}.cal td{padding:0}.cal td button{width:100%;height:34px}
+.cal button:hover{background:var(--ground)}.cal [aria-current=date]{text-decoration:underline dotted 2px var(--red);text-underline-offset:6px}
+.cal td button[aria-selected=true]{background:var(--red);color:#fff}.cal button:disabled{color:#b9acaa;background:none;cursor:default}.cal button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 [aria-invalid=true]{border-color:var(--red)}.err{color:#a81b25;font-size:15px;margin-top:6px}.err:empty{display:none}
 .alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.alt:hover{background:#0000000d}
 .mail{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 17px var(--mono);letter-spacing:-.02em;color:var(--red);text-underline-offset:5px}
@@ -162,16 +171,48 @@ $('box').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.k
 
 const f=$('f'), local=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 $('date').min=local();
+// Swap the browser's date picker for our own where there is a mouse. The real date field stays underneath and is what gets sent.
+let field=$, paintDate=()=>{};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const real=$('date'),box=real.parentElement,min=local();
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const day=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d)}, say=(d,o)=>d.toLocaleDateString('en-US',o);
+ const arrow=d=>`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
+ box.classList.add('when');real.hidden=true;box.querySelector('label').htmlFor='date-b';box.querySelector('label').id='date-l';
+ real.insertAdjacentHTML('afterend',`<button type="button" class="pick-date" id="date-b" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="date-l date-v"><span id="date-v"></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3H17V17H1ZM1 7.5H17M5 .5V5M13 .5V5"/></svg></button><div class="cal" id="cal" role="dialog" aria-label="Choose a date" hidden></div>`);
+ const btn=$('date-b'),cal=$('cal');let on;
+ field=id=>$(id==='date'?'date-b':id);
+ paintDate=()=>{$('date-v').textContent=real.value?say(day(real.value),{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'Choose a date'};
+ const draw=focus=>{const y=on.getFullYear(),m=on.getMonth(),len=new Date(y,m+1,0).getDate(),cells=[...Array(new Date(y,m,1).getDay()).fill(0),...Array.from({length:len},(_,i)=>i+1)];
+  while(cells.length%7)cells.push(0);
+  const cell=n=>{if(!n)return '<td></td>';const d=new Date(y,m,n),s=iso(d);return `<td role="gridcell"><button type="button" data-d="${s}" tabindex="${n===on.getDate()?0:-1}" aria-label="${say(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}" aria-selected="${s===real.value}"${s===min?' aria-current="date"':''}${s<min?' disabled':''}>${n}</button></td>`};
+  cal.innerHTML=`<header><button type="button" data-m="-1" aria-label="Previous month"${iso(new Date(y,m,1))<=min?' disabled':''}>${arrow('M12 4L6 10L12 16')}</button><span aria-live="polite">${say(on,{month:'long',year:'numeric'})}</span><button type="button" data-m="1" aria-label="Next month">${arrow('M8 4L14 10L8 16')}</button></header><table role="grid"><thead><tr>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(w=>`<th scope="col" abbr="${w}">${w.slice(0,2)}</th>`).join('')}</tr></thead><tbody>${cells.map((n,i)=>(i%7?'':'<tr>')+cell(n)+(i%7===6?'</tr>':'')).join('')}</tbody></table>`;
+  if(focus)cal.querySelector('td [tabindex="0"]').focus()};
+ const go=(d,focus)=>{on=iso(d)<min?day(min):d;draw(focus)};
+ const month=n=>new Date(on.getFullYear(),on.getMonth()+n,Math.min(on.getDate(),new Date(on.getFullYear(),on.getMonth()+n+1,0).getDate()));
+ const close=back=>{cal.hidden=true;btn.setAttribute('aria-expanded',false);if(back)btn.focus()};
+ btn.addEventListener('click',()=>{if(!cal.hidden)return close();cal.hidden=false;btn.setAttribute('aria-expanded',true);go(day(real.value||min),true)});
+ cal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m){const n=b.dataset.m;go(month(+n));const a=cal.querySelector(`[data-m="${n}"]`);(a.disabled?cal.querySelector('td [tabindex="0"]'):a).focus();return}
+  real.value=b.dataset.d;paintDate();if(btn.getAttribute('aria-invalid')==='true')check('date');close(true)});
+ cal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();return close(true)}
+  if(!e.target.dataset.d)return;const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-on.getDay(),End:6-on.getDay()}[e.key];
+  const to=step!==undefined?new Date(on.getFullYear(),on.getMonth(),on.getDate()+step):e.key==='PageUp'?month(-1):e.key==='PageDown'?month(1):0;
+  if(to){e.preventDefault();go(to,true)}});
+ document.addEventListener('pointerdown',e=>{if(!cal.hidden&&!box.contains(e.target))close()});
+ box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))close()});
+ f.addEventListener('reset',()=>setTimeout(paintDate));paintDate();
+}
 const ask={name:'Enter your name.',email:'Enter an email address we can reply to.',event:'Choose the kind of event.',date:'Choose the event date.',venue:'Enter the venue, or just the city.',guests:'Enter a rough number.'};
 const check=id=>{const e=$(id);let m='';
  if(!e.value.trim()||!e.checkValidity())m=ask[id];
  if(id==='date'&&e.value&&e.value<local())m='Choose a date that hasn’t passed.';
- e.setAttribute('aria-invalid',!!m);e.setAttribute('aria-describedby',id+'-e');$(id+'-e').textContent=m;return !m};
+ field(id).setAttribute('aria-invalid',!!m);field(id).setAttribute('aria-describedby',id+'-e');$(id+'-e').textContent=m;return !m};
 f.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target.id)});
 // The same request as a ready-to-send email, for the draft and for when the form service is down.
 const mailto=d=>`mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent('Booking request: '+d.Event+', '+d.Date)}&body=${encodeURIComponent(Object.entries(d).map(([k,v])=>k+': '+v).join('\r\n'))}`;
 f.addEventListener('submit',async ev=>{ev.preventDefault();
- const bad=Object.keys(ask).filter(id=>!check(id));if(bad.length){$(bad[0]).focus();return}
+ const bad=Object.keys(ask).filter(id=>!check(id));if(bad.length){field(bad[0]).focus();return}
  const data=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]).filter(([,v])=>v));
  $('form-e').textContent='';
  if(BOOKING_ENDPOINT){$('send').disabled=true;
