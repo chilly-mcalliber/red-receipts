@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Receipts | Wedding and event cover band, NYC and Boston</title>
-<meta name="description" content="Red Receipts is a six-piece live cover band for weddings and company events in New York City and Boston. Pick some songs and ask about a date.">
+<meta name="description" content="Red Receipts is a six-piece live cover band for weddings and company events in New York City, Long Island, Boston and Cape Cod. Pick some songs and ask about a date.">
 <link rel="canonical" href="https://redreceiptsband.com/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,8 +35,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .feed{position:relative;z-index:1;margin:auto;width:min(760px,86vw);text-align:center}
 .feed .paper{padding:clamp(40px,9vh,84px) clamp(28px,5vw,64px) 60px}.feed .paper>div{container-type:inline-size}
 .feed h1{font-size:18.2cqi;white-space:nowrap;margin:0}.feed p{font:21px/1.5 var(--mono);letter-spacing:-.02em;text-wrap:balance}.feed p+p{margin-top:10px}.feed h1+p{margin-top:30px}
-nav{display:flex;justify-content:center;gap:0 56px;font:18px/1.5 var(--mono);letter-spacing:-.02em;border-block:2px dashed var(--line);margin:34px 0 32px;padding:8px 0}
-nav a{display:flex;align-items:center;min-height:44px;text-decoration:underline 2px var(--line);text-underline-offset:6px}nav a:hover{color:var(--red);text-decoration-color:currentColor}
+
 .songs i{flex:1;min-width:16px;border-bottom:2px dotted var(--line);transform:translateY(5px)}.feed .btn{width:100%;min-height:60px;font-size:19px}
 
 .who{padding-top:clamp(56px,8vw,120px)}.who p{font:clamp(27px,3.3vw,48px)/1.25 "Hedvig Letters Serif",Georgia,serif;letter-spacing:-.02em;max-width:25em;text-wrap:balance}.who .tbc{text-underline-offset:.2em}
@@ -90,7 +89,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
 @media(max-width:820px){.plan .in,.book .in,.pick .in{grid-template-columns:minmax(0,1fr)}.receipt{justify-self:center}.lead img{contain:none;height:auto}
-.feed{width:auto;margin:0 18px}.feed .paper{padding:52px 24px 48px}.feed h1{white-space:normal;font-size:min(27cqi,120px)}.feed p{font-size:18px}nav{justify-content:space-between;gap:0;font-size:17px}
+.feed{width:auto;margin:0 18px}.feed .paper{padding:52px 24px 48px}.feed h1{white-space:normal;font-size:min(27cqi,120px)}.feed p{font-size:18px}
 .hero{min-height:max(720px,100svh);padding-bottom:200px}.hero>img{transform:none;object-position:72% 60%}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:6.4em minmax(0,1fr)}.songs{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -102,23 +101,29 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 .film div{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);display:flex;gap:10px}
 .film .btn{gap:12px}.film #film-play{background:rgb(0 0 0/.6)}.film #film-play:hover{background:#000}
 #film-sound{min-height:64px;padding:0 32px;font-size:21px}.film.on #film-sound{min-height:52px;padding:0 24px;font-size:17px;background:rgb(0 0 0/.6)}
-@media(max-width:820px){.live.in{padding-inline:0;padding-top:0}.film{width:100%;background:none}.film div{position:static;padding:14px max(4vw,18px) 0}.film #film-sound,.film.on #film-sound{flex:1;min-height:60px}.film #film-play,.film.on #film-sound{background:var(--ink)}}
+@media(max-width:820px){.live{padding-top:36px}.film{width:100%}.film div{inset:0;pointer-events:none}.film .btn{position:absolute;right:10px;pointer-events:auto;gap:8px;min-height:44px;padding:0 14px;font-size:15px}
+.film #film-play{top:10px}.film #film-sound,.film.on #film-sound{bottom:10px;min-height:44px;padding:0 14px;font-size:16px}.film:not(.on) #film-sound{background:#fff;color:var(--ink)}#film-sound svg{width:22px;height:22px}}
 
 /* Quieter opening: a smaller receipt and a shorter photo, so the video shows below it */
 .hero{min-height:clamp(500px,68vh,720px);padding-bottom:90px}
 .feed{width:min(440px,calc(100% - 56px));margin:auto}
 .feed .paper{padding:40px 36px 38px}
 .feed h1{font-size:18.2cqi;white-space:nowrap}.feed p{font-size:16px}.feed p+p{margin-top:2px}.feed h1+p{margin-top:20px}
-.feed nav{justify-content:space-between;gap:0;font-size:16px;margin:20px 0;padding:2px 0;border-width:1.5px}
-.feed .btn{min-height:50px;font-size:17px}
-@media(max-width:820px){.hero{min-height:max(500px,66svh);padding-bottom:110px}.feed .paper{padding:34px 24px 32px}}
+.feed .btn{min-height:50px;font-size:17px;margin-top:26px}
+@media(max-width:820px){.hero{min-height:0;padding-bottom:72px}.who{padding-top:44px}.feed .paper{padding:34px 24px 32px}}
+
+/* On computers the photo ends just below the receipt too. It is placed from the bottom, so the crowd's faces always sit in the strip that shows. */
+@media(min-width:821px){.hero{min-height:0;padding-bottom:clamp(100px,9vw,180px)}.hero>img{inset:auto 0 0 auto;width:142%;max-width:none;height:auto;transform:translateY(23%)}}
+
+.feed .where{display:flex;justify-content:center;align-items:center;gap:14px;white-space:nowrap;margin-top:8px}.where span{color:var(--red);line-height:1}.where svg{display:block}
+@media(min-width:821px){.feed{width:500px}.feed .paper{padding-inline:32px}.feed h1{font-size:70px}.feed p{font-size:15.5px;text-wrap:nowrap}}
+@media(max-width:360px){.feed p{font-size:15px}.feed .where{gap:10px;font-size:13.5px}}
 </style>
 </head>
 <body>
 
 <header class="hero">
-<div class="feed shade"><div class="paper"><div><h1>Red Receipts</h1><p>Live cover band for company events and weddings.</p><p>New York City and Boston.</p>
-<nav aria-label="Main"><a href="#songs">Songs</a><a href="#photos">Photos</a><a href="#planning">Planning</a></nav>
+<div class="feed shade"><div class="paper"><div><h1>Red Receipts</h1><p>Live cover band for company events and weddings</p><p class="where"><span aria-hidden="true"><svg width="15" height="20" viewBox="0 0 15 20" fill="currentColor" fill-rule="evenodd"><path d="M7.5 0A7.5 7.5 0 0 0 0 7.5C0 13 7.5 20 7.5 20S15 13 15 7.5A7.5 7.5 0 0 0 7.5 0Zm0 4.8a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4Z"/></svg></span>NYC &amp; Boston metro areas</p>
 <a class="btn" href="#book">Book us</a></div></div></div>
 <img src="soft/party-crowd.jpg" width="2000" height="1334" fetchpriority="high" alt="A crowd up close to the stage while Red Receipts plays">
 </header>
@@ -135,6 +140,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 
 <section class="plan" id="planning"><div class="in"><h2>Planning</h2><dl>
 <div><dt>Price</dt><dd>From $4,000</dd></div>
+<div><dt>Area</dt><dd>New York City, Long Island, Boston and Cape Cod</dd></div>
 <div><dt>Music</dt><dd>Up to two hours, split however you’d like</dd></div>
 <div><dt>Space</dt><dd>About 16 by 12 feet for six players</dd></div>
 <div><dt>Power</dt><dd>Two power strips on separate circuits</dd></div>
