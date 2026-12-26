@@ -25,7 +25,7 @@ Requests are emailed to the band by [Web3Forms](https://web3forms.com). The key 
 
 ## Showing up on Google
 
-The page has a `noindex` line that asks search engines not to list it. Delete that line when the site is ready to be found.
+Search engines are allowed to list the page.
 
 ## Running it on your computer
 
