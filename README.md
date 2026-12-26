@@ -7,6 +7,8 @@ The website for Red Receipts, a live cover band for company events and weddings.
 - `index.html`: the whole page, including its styles and script
 - `soft/`: black and white photos, shown by default
 - `img/`: the same photos in color, shown on hover and in the photo viewer
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: the icon for browser tabs and phone home screens
+- `CNAME`: the web address. GitHub Pages needs this file.
 
 ## Changing things
 
