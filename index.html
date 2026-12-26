@@ -30,13 +30,12 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .shade{filter:drop-shadow(0 10px 22px rgb(50 25 25/.16))}
 .paper{background:#fff;-webkit-mask:linear-gradient(#000 0 0) 50%/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 50% 0/16px 9px repeat-x;mask:linear-gradient(#000 0 0) 50%/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 50% 0/16px 9px repeat-x}
 .feed .paper{-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/16px 9px repeat-x}
-.hero{position:relative;overflow:hidden;background:#120d0d;min-height:clamp(600px,100vh,980px);padding-bottom:120px}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 60%;filter:brightness(.42);transform:scale(1.42);transform-origin:100% 88%}
-.feed{position:relative;z-index:1;margin:auto;width:min(760px,86vw);text-align:center}
-.feed .paper{padding:clamp(40px,9vh,84px) clamp(28px,5vw,64px) 60px}.feed .paper>div{container-type:inline-size}
-.feed h1{font-size:18.2cqi;white-space:nowrap;margin:0}.feed p{font:21px/1.5 var(--mono);letter-spacing:-.02em;text-wrap:balance}.feed p+p{margin-top:10px}.feed h1+p{margin-top:30px}
-
-.songs i{flex:1;min-width:16px;border-bottom:2px dotted var(--line);transform:translateY(5px)}.feed .btn{width:100%;min-height:60px;font-size:19px}
+/* First screen: the receipt and the whole video side by side, stacked on phones */
+.hero{max-width:1500px;margin:auto;padding-inline:max(4vw,18px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,3.6vw,60px)}
+.feed{text-align:center}.feed .paper{height:100%;padding:56px clamp(18px,2.5vw,30px) 44px;display:grid;align-content:center}.feed .paper>div{container-type:inline-size}
+.feed h1{font-size:27cqi;margin:0}.feed p{font:clamp(13.5px,1.35vw,17px)/1.5 var(--mono);letter-spacing:-.02em;text-wrap:balance}.feed h1+p{margin-top:24px}
+.feed .where{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1vw,14px);white-space:nowrap;margin-top:8px}.where span{flex:none;color:var(--red);line-height:1}.where svg{display:block}
+.songs i{flex:1;min-width:16px;border-bottom:2px dotted var(--line);transform:translateY(5px)}.feed .btn{width:100%;min-height:50px;margin-top:26px}
 
 .who{padding-top:clamp(56px,8vw,120px)}.who p{font:clamp(27px,3.3vw,48px)/1.25 "Hedvig Letters Serif",Georgia,serif;letter-spacing:-.02em;max-width:25em;text-wrap:balance}.who .tbc{text-underline-offset:.2em}
 .pick{padding-block:clamp(56px,8vw,120px)}.pick .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,100px);align-items:start}
@@ -89,34 +88,18 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
 @media(max-width:820px){.plan .in,.book .in,.pick .in{grid-template-columns:minmax(0,1fr)}.receipt{justify-self:center}.lead img{contain:none;height:auto}
-.feed{width:auto;margin:0 18px}.feed .paper{padding:52px 24px 48px}.feed h1{white-space:normal;font-size:min(27cqi,120px)}.feed p{font-size:18px}
-.hero{min-height:max(720px,100svh);padding-bottom:200px}.hero>img{transform:none;object-position:72% 60%}}
+.hero{display:block;padding:0}.feed{margin:0 18px}.feed h1{font-size:min(27cqi,120px)}.feed .paper{padding:36px 22px 40px}.feed p{font-size:16px}.who{padding-top:44px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:6.4em minmax(0,1fr)}.songs{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Live video: plays silently on its own, with one big button for the sound */
-.live{padding-top:clamp(40px,6vw,88px)}
-.film{position:relative;width:min(100%,142svh);margin:auto;background:#000}
+/* Live video: plays silently on its own, with a button for the sound */
+.film{position:relative;align-self:end;margin-top:56px;background:#000}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer}
 .film div{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);display:flex;gap:10px}
 .film .btn{gap:12px}.film #film-play{background:rgb(0 0 0/.6)}.film #film-play:hover{background:#000}
-#film-sound{min-height:64px;padding:0 32px;font-size:21px}.film.on #film-sound{min-height:52px;padding:0 24px;font-size:17px;background:rgb(0 0 0/.6)}
-@media(max-width:820px){.live{padding-top:36px}.film{width:100%}.film div{inset:0;pointer-events:none}.film .btn{position:absolute;right:10px;pointer-events:auto;gap:8px;min-height:44px;padding:0 14px;font-size:15px}
+#film-sound{min-height:54px;padding:0 24px;font-size:18px}.film.on #film-sound{min-height:52px;padding:0 24px;font-size:17px;background:rgb(0 0 0/.6)}
+@media(max-width:820px){.film{margin-top:28px}.film div{inset:0;pointer-events:none}.film .btn{position:absolute;right:10px;pointer-events:auto;gap:8px;min-height:44px;padding:0 14px;font-size:15px}
 .film #film-play{top:10px}.film #film-sound,.film.on #film-sound{bottom:10px;min-height:44px;padding:0 14px;font-size:16px}.film:not(.on) #film-sound{background:#fff;color:var(--ink)}#film-sound svg{width:22px;height:22px}}
-
-/* Quieter opening: a smaller receipt and a shorter photo, so the video shows below it */
-.hero{min-height:clamp(500px,68vh,720px);padding-bottom:90px}
-.feed{width:min(440px,calc(100% - 56px));margin:auto}
-.feed .paper{padding:40px 36px 38px}
-.feed h1{font-size:18.2cqi;white-space:nowrap}.feed p{font-size:16px}.feed p+p{margin-top:2px}.feed h1+p{margin-top:20px}
-.feed .btn{min-height:50px;font-size:17px;margin-top:26px}
-@media(max-width:820px){.hero{min-height:0;padding-bottom:72px}.who{padding-top:44px}.feed .paper{padding:34px 24px 32px}}
-
-/* On computers the photo ends just below the receipt too. It is placed from the bottom, so the crowd's faces always sit in the strip that shows. */
-@media(min-width:821px){.hero{min-height:0;padding-bottom:clamp(100px,9vw,180px)}.hero>img{inset:auto 0 0 auto;width:142%;max-width:none;height:auto;transform:translateY(23%)}}
-
-.feed .where{display:flex;justify-content:center;align-items:center;gap:14px;white-space:nowrap;margin-top:8px}.where span{color:var(--red);line-height:1}.where svg{display:block}
-@media(min-width:821px){.feed{width:500px}.feed .paper{padding-inline:32px}.feed h1{font-size:70px}.feed p{font-size:15.5px;text-wrap:nowrap}}
 @media(max-width:360px){.feed p{font-size:15px}.feed .where{gap:10px;font-size:13.5px}}
 </style>
 </head>
@@ -125,12 +108,10 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 <header class="hero">
 <div class="feed shade"><div class="paper"><div><h1>Red Receipts</h1><p>Live cover band for company events and weddings</p><p class="where"><span aria-hidden="true"><svg width="15" height="20" viewBox="0 0 15 20" fill="currentColor" fill-rule="evenodd"><path d="M7.5 0A7.5 7.5 0 0 0 0 7.5C0 13 7.5 20 7.5 20S15 13 15 7.5A7.5 7.5 0 0 0 7.5 0Zm0 4.8a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4Z"/></svg></span>NYC &amp; Boston metro areas</p>
 <a class="btn" href="#book">Book us</a></div></div></div>
-<img src="soft/party-crowd.jpg" width="2000" height="1334" fetchpriority="high" alt="A crowd up close to the stage while Red Receipts plays">
+<div class="film" id="film-box"><video id="film" src="video/red-receipts-live.mp4" poster="video/poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Red Receipts playing live at a club, on outdoor stages and in a tent"></video><div><button class="btn" type="button" id="film-play">Play</button><button class="btn" type="button" id="film-sound"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 10v6h4l6 5V5L7 10z" fill="currentColor"/><path id="film-x" d="M17 10l6 6M23 10l-6 6"/></svg><span id="film-word">Unmute</span></button></div></div>
 </header>
 
 <main>
-<section class="live in" id="video" aria-label="Live video"><div class="film" id="film-box"><video id="film" src="video/red-receipts-live.mp4" poster="video/poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Red Receipts playing live at a club, on outdoor stages and in a tent"></video><div><button class="btn" type="button" id="film-play">Play</button><button class="btn" type="button" id="film-sound"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 10v6h4l6 5V5L7 10z" fill="currentColor"/><path id="film-x" d="M17 10l6 6M23 10l-6 6"/></svg><span id="film-word">Unmute</span></button></div></div></section>
-
 <section class="who in" id="about" aria-label="About the band"><p>We’re a six-piece band formed at Dartmouth and based in New York. Our sets are loose and colorful, made for dancing and singing along ❤️‍🔥</p></section>
 
 <section class="pick" id="songs"><div class="in"><div class="lead"><h2>Songs</h2><p>Tick the ones you’d like to hear!</p><img src="soft/sax-and-singer.jpg" width="1086" height="724" loading="lazy" alt="Saxophonist and singer on a small club stage"></div><div class="receipt shade"><div class="songs paper"><div id="list"></div><p class="total" role="status"><span>Picked</span><span id="count">0</span></p></div></div></div></section>
@@ -198,7 +179,7 @@ const sound=()=>{film.muted=!film.muted;if(!film.muted){if(!heard){film.currentT
 $('film-sound').addEventListener('click',sound);film.addEventListener('click',sound);
 
 // Photos: black and white by default, full colour on hover and in the viewer
-const pics=[['wedding-field','The six band members dressed for a wedding in a green field'],['band-together','The band with their arms around each other after a show'],['keys','Keyboard player smiling at the keys'],['outdoor-stage','Sax, vocals, guitar and bass on an outdoor stage'],['bass','Bass player in a striped rugby shirt'],['lawn-crowd','A large crowd in front of the stage']];
+const pics=[['wedding-field','The six band members dressed for a wedding in a green field'],['party-crowd','Red Receipts playing to a full room, saxophonist in front'],['band-together','The band with their arms around each other after a show'],['keys','Keyboard player smiling at the keys'],['outdoor-stage','Sax, vocals, guitar and bass on an outdoor stage'],['bass','Bass player in a striped rugby shirt'],['lawn-crowd','A large crowd in front of the stage']];
 $('strip').innerHTML=pics.map(([p,a],n)=>`<button type="button" id="pic-${n}" aria-label="Open photo: ${a}"><img src="soft/${p}.jpg" alt="" loading="lazy"><img src="img/${p}.jpg" alt="" loading="lazy"></button>`).join('');
 const slide=d=>$('strip').scrollBy({left:d*$('pic-0').offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('left').addEventListener('click',()=>slide(-1));$('right').addEventListener('click',()=>slide(1));
