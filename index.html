@@ -101,6 +101,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 @media(max-width:820px){.film{margin-top:28px}.film div{inset:0;pointer-events:none}.film .btn{position:absolute;right:10px;pointer-events:auto;gap:8px;min-height:44px;padding:0 14px;font-size:15px}
 .film #film-play{top:10px}.film #film-sound,.film.on #film-sound{bottom:10px;min-height:44px;padding:0 14px;font-size:16px}.film:not(.on) #film-sound{background:#fff;color:var(--ink)}#film-sound svg{width:22px;height:22px}}
 @media(max-width:360px){.feed p{font-size:15px}.feed .where{gap:10px;font-size:13.5px}}
+/* Songs: two columns on computers, one on phones */
+@media(min-width:1140px){.pick .in{grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:clamp(32px,4.5vw,72px)}.lead img{object-position:65% 50%}.receipt{max-width:none}.songs{padding-inline:clamp(20px,2.4vw,36px)}#list{columns:2;column-gap:clamp(20px,2.2vw,44px)}.songs button{break-inside:avoid}}
+/* Where the list is one column, show ten songs until asked for the rest */
+.songs .more{display:none}
+@media(max-width:1139px){#list.short button:nth-child(n+11){display:none}#list.short+.more{display:flex;justify-content:center;min-height:52px;margin-top:10px;color:var(--red);font-weight:500;text-decoration:underline 2px var(--line);text-underline-offset:6px}.songs .more::after{content:none}}
 </style>
 </head>
 <body>
@@ -114,7 +119,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--red);box-sh
 <main>
 <section class="who in" id="about" aria-label="About the band"><p>We’re a six-piece band formed at Dartmouth and based in New York. Our sets are loose and colorful, made for dancing and singing along ❤️‍🔥</p></section>
 
-<section class="pick" id="songs"><div class="in"><div class="lead"><h2>Songs</h2><p>Tick the ones you’d like to hear!</p><img src="soft/sax-and-singer.jpg" width="1086" height="724" loading="lazy" alt="Saxophonist and singer on a small club stage"></div><div class="receipt shade"><div class="songs paper"><div id="list"></div><p class="total" role="status"><span>Picked</span><span id="count">0</span></p></div></div></div></section>
+<section class="pick" id="songs"><div class="in"><div class="lead"><h2>Songs</h2><p>Tick the ones you’d like to hear!</p><img src="soft/sax-and-singer.jpg" width="1086" height="724" loading="lazy" alt="Saxophonist and singer on a small club stage"></div><div class="receipt shade"><div class="songs paper"><div id="list" class="short"></div><button type="button" class="more" id="more">Show all songs</button><p class="total" role="status"><span>Picked</span><span id="count">0</span></p></div></div></div></section>
 
 <section class="photos" id="photos" aria-label="Photos"><div class="strip" id="strip"></div><div class="in move"><button type="button" id="left" aria-label="Earlier photos"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L6 10L12 16"/></svg></button><button type="button" id="right" aria-label="More photos"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L14 10L8 16"/></svg></button></div></section>
 <dialog id="box" aria-label="Photo viewer"><img id="big" alt=""><div class="bar"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="shut" type="button">Close</button></div></dialog>
@@ -157,8 +162,9 @@ const BOOKING_EMAIL = 'redreceiptsband@gmail.com';
 const $ = id => document.getElementById(id);
 
 // Songs, all from the band's two setlists
-const songs=['Dancing Queen','Smooth Operator','Valerie','Dreams','Tennessee Whiskey','Pink Pony Club','Man I Need','Signed, Sealed, Delivered','Crazy in Love','Time After Time','Voulez-Vous','If I Ain’t Got You','Come On Eileen','Dancing in the Moonlight','Still Into You','You Can’t Hurry Love','Love on the Brain','Unwritten'];
+const songs=['Pink Pony Club','Good Kisser','Dancing Queen','Crazy','No Scrubs','Come On Eileen','All Your’n','Dancing in the Moonlight','Crazy in Love','Still Into You','Voulez-Vous','Dreams','Only Girl (In the World)','I Kissed a Girl','You Can’t Hurry Love','My Body','Tennessee Whiskey','Signed, Sealed, Delivered','If I Ain’t Got You','Red Wine Supernova','If I Die Young','Unwritten','Man I Need','Say My Name','Love on the Brain','Valerie','Ex-Factor','Smooth Operator'];
 $('list').innerHTML=songs.map((s,i)=>`<button type="button" id="song-${i}" aria-pressed="false"><span>${s}</span><i></i></button>`).join('');
+$('more').addEventListener('click',()=>{$('list').classList.remove('short');$('song-10').focus({preventScroll:true})});
 const picked=new Set();
 const mark=()=>{const l=[...picked].sort((a,b)=>a-b).map(i=>songs[i]).join('; '),n=picked.size;
  songs.forEach((_,i)=>$('song-'+i).setAttribute('aria-pressed',picked.has(i)));
