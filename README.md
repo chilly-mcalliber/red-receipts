@@ -25,7 +25,7 @@ Requests are emailed to the band by [Web3Forms](https://web3forms.com). The key 
 
 ## Showing up on Google
 
-Search engines are allowed to list the page.
+Search engines are allowed to list the page. Keep the `googlec5438654ce859f40.html` file: Google Search Console uses it to confirm who owns the site.
 
 ## Running it on your computer
 
